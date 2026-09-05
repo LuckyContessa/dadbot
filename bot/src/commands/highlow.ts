@@ -1,5 +1,5 @@
 import { Command } from "@sapphire/framework";
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags, userMention } from "discord.js";
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags, userMention, BaseMessageOptions } from "discord.js";
 import { getConfig } from "../config.ts";
 
 interface GameState {
@@ -101,7 +101,7 @@ function numToEmoji(x: number): string {
   }).join("")
 }
 
-function renderGame(gameState: GameState) {
+function renderGame(gameState: GameState): BaseMessageOptions {
   const higher = new ButtonBuilder().setCustomId("higher").setLabel("Higher").setStyle(ButtonStyle.Primary)
   const lower = new ButtonBuilder().setCustomId("lower").setLabel("Lower").setStyle(ButtonStyle.Success)
   const buttons = new ActionRowBuilder<ButtonBuilder>().addComponents(higher, lower);

@@ -8,5 +8,9 @@
       "read": true, // filesystem access is gated by docker
       "write": ["../data"]
     }
+  },
+  "links": ["../common"],
+  "imports": {
+    "@dadbot/common": "jsr:@dadbot/common@^0.1.0"
   }
 }
