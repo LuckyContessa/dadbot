@@ -1,6 +1,6 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import deno from '@deno/vite-plugin'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import deno from '@deno/vite-plugin';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     port: 8014,
     proxy: {
-      '/api': 'http://127.0.0.1:8013'
-    }
-  }
-})
+      '/api': 'http://127.0.0.1:8013',
+    },
+  },
+});

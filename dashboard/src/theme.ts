@@ -17,11 +17,7 @@
  *   </MantineProvider>
  */
 
-import {
-  createTheme,
-  type CSSVariablesResolver,
-  type MantineColorsTuple,
-} from '@mantine/core';
+import { createTheme, type CSSVariablesResolver, type MantineColorsTuple } from '@mantine/core';
 
 /* ---------------------------------------------------------------------------
  * Raw gruvbox palette (colors/gruvbox.vim)
@@ -120,16 +116,23 @@ const dark: MantineColorsTuple = [
 
 /** Warm tan neutrals, for `color="gray"` and muted UI. */
 const gray: MantineColorsTuple = [
-  '#f2e6be', '#e6d8b2', '#d5c4a1', '#bdae93', '#a89984',
-  '#928374', '#7c6f64', '#665c54', '#504945', '#3c3836',
+  '#f2e6be',
+  '#e6d8b2',
+  '#d5c4a1',
+  '#bdae93',
+  '#a89984',
+  '#928374',
+  '#7c6f64',
+  '#665c54',
+  '#504945',
+  '#3c3836',
 ];
 
 /* ---------------------------------------------------------------------------
  * Theme
  * ------------------------------------------------------------------------- */
 
-const MONO =
-  '"Fira Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+const MONO = '"Fira Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
 
 export const gruvboxTheme = createTheme({
   colors: {
@@ -168,8 +171,7 @@ export const gruvboxTheme = createTheme({
   autoContrast: true,
   luminanceThreshold: 0.45,
 
-  fontFamily:
-    '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+  fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
   fontFamilyMonospace: MONO,
 
   headings: {
