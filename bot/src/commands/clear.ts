@@ -1,6 +1,6 @@
 import { Command } from '@sapphire/framework';
 import { getConfig } from '../config.ts';
-import { EmbedBuilder, MessageFlags, PermissionsBitField } from 'discord.js';
+import { EmbedBuilder, MessageFlags, PermissionFlagsBits } from 'discord.js';
 
 export class ClearCommand extends Command {
   public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -8,6 +8,7 @@ export class ClearCommand extends Command {
       ...options,
       name: 'clear',
       description: 'Purge the most recent messages from a channel',
+      requiredUserPermissions: [PermissionFlagsBits.ManageMessages],
     });
   }
 
@@ -17,6 +18,7 @@ export class ClearCommand extends Command {
     registry.registerChatInputCommand((builder) => {
       builder.setName(this.name)
         .setDescription(this.description)
+        .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
         .addNumberOption((o) =>
           o.setName('amount')
             .setDescription('Number of messages the bot should purge')
@@ -29,13 +31,15 @@ export class ClearCommand extends Command {
     const member = await interaction.guild?.members.fetch(interaction.user.id);
     const guild = await interaction.guild?.fetch();
     const channel = await guild?.channels.fetch(interaction.channelId);
-    if (channel?.isTextBased() && member?.permissionsIn(channel).has(PermissionsBitField.Flags.ManageMessages)) {
+    if (channel?.isTextBased() && member?.permissionsIn(channel).has(PermissionFlagsBits.ManageMessages)) {
       const amount = interaction.options.getNumber('amount', true);
       const msgs = await channel.bulkDelete(amount);
       interaction.reply({ content: 'Done!', flags: MessageFlags.Ephemeral });
 
       const config = getConfig().servers.find((s) => s.guildId == guild?.id);
-      if (config?.editLog) {
+      if (config?.editLog && amount > 1) {
+        // If only one message is cleared, the regular delete log catches
+        // it with MessageDelete, otherwise it's a MessageDeleteBulk event.
         const editLogChannel = await this.container.client.channels.fetch(config.editLog.editLogChannelId);
         const summary = msgs.reverse().map((m) => `${m?.author?.displayName}: ${m?.content}`).join('\n');
         const embed = new EmbedBuilder()
