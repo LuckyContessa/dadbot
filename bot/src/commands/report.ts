@@ -1,0 +1,86 @@
+import { Command, container } from '@sapphire/framework';
+import { ActionRowBuilder, BaseMessageOptions, ButtonBuilder, ButtonStyle, Colors, MessageFlags } from 'discord.js';
+import { getConfig } from '../config.ts';
+import { createTicket, getTicket, Ticket } from '../database.ts';
+
+export class ReportCommand extends Command {
+  public constructor(context: Command.LoaderContext, options: Command.Options) {
+    super(context, {
+      ...options,
+      name: 'report',
+      description: 'Notify the moderators of something they should address',
+      options: ['topic'],
+    });
+  }
+
+  public override registerApplicationCommands(registry: Command.Registry) {
+    const guildIds = getConfig().servers.map((s) => s.guildId);
+
+    registry.registerChatInputCommand((builder) => {
+      builder.setName(this.name)
+        .setDescription(this.description)
+        .addStringOption((o) =>
+          o.setName('topic')
+            .setDescription('How can the mods help?')
+            .setMinLength(4)
+            .setMaxLength(30)
+            .setRequired(true)
+        );
+    }, { 'idHints': [], guildIds });
+  }
+
+  public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
+    const reportConfig = getConfig().servers.find((s) => s.guildId == interaction.guildId)?.reports;
+    if (!reportConfig) {
+      return interaction.reply({ content: 'Reports are not enabled on this server.', flags: [MessageFlags.Ephemeral] });
+    }
+
+    const topic = interaction.options.getString('topic');
+    if (!topic) {
+      return interaction.reply({ content: "Try again, but tell us what you're reporting.", flags: [MessageFlags.Ephemeral] });
+    }
+
+    await interaction.deferReply({ flags: [MessageFlags.Ephemeral] });
+    const reportChannel = await this.container.client.channels.fetch(reportConfig.reportChannelId);
+    if (reportChannel?.isSendable()) {
+      const msg = await reportChannel.send({ content: 'Incoming report...' });
+      createTicket(msg.id, interaction.user.id, topic);
+      const ticket = getTicket(msg.id);
+      await msg.edit(await renderReport(ticket));
+    }
+
+    await interaction.editReply({ content: "I've let the mods know. They'll follow up if they need more information." });
+  }
+}
+
+const statusInfo: Record<string, [string, string, number]> = {
+  'pending-review': ['New Report', 'Considered', Colors.Red],
+  dismissed: ['Report Dismissed', 'Dismissed', Colors.Grey],
+  open: ['Ticket Opened', 'Opened', Colors.Green],
+  closed: ['Ticket Closed', 'Closed', Colors.DarkGreen],
+};
+
+export async function renderReport(ticket: Ticket): Promise<BaseMessageOptions> {
+  const [title, action, color] = statusInfo[ticket.status] ?? ['Unknown Ticket Status', Colors.Grey];
+  const reporter = await container.client.users.fetch(ticket.reportingUserId);
+
+  let footer = `Reported by ${reporter.displayName}`;
+  if (ticket.status !== 'pending-review' && ticket.confirmingUserId) {
+    const confirmer = await container.client.users.fetch(ticket.confirmingUserId);
+    footer += ` · ${action} by ${confirmer.displayName}`;
+  }
+
+  const actionButtons = [
+    new ActionRowBuilder<ButtonBuilder>().addComponents(
+      new ButtonBuilder().setCustomId('dismiss').setLabel('Dismiss').setEmoji('❌').setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder().setCustomId('create-channel').setLabel('Create Channel').setEmoji('📝').setStyle(ButtonStyle.Primary),
+    ),
+  ];
+  const components = ticket.status === 'pending-review' ? actionButtons : [];
+
+  return {
+    content: '',
+    embeds: [{ title, color, description: `Topic: ${ticket.topic}`, footer: { text: footer } }],
+    components,
+  };
+}

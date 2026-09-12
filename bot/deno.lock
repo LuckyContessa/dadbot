@@ -9,6 +9,7 @@
     "npm:discord-api-types@0.38.53": "0.38.53",
     "npm:discord.js@14.27": "14.27.0",
     "npm:dotenv@^17.4.2": "17.4.2",
+    "npm:slugify@^1.6.9": "1.6.9",
     "npm:yaml@^2.9.0": "2.9.0"
   },
   "npm": {
@@ -233,6 +234,9 @@
     "node-addon-api@8.9.2": {
       "integrity": "sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg=="
     },
+    "slugify@1.6.9": {
+      "integrity": "sha512-vZ7rfeehZui7wQs438JXBckYLkIIdfHOXsaVEUMyS5fHo1483l1bMdo0EDSWYclY0yZKFOipDy4KHuKs6ssvdg=="
+    },
     "tldts-core@7.4.11": {
       "integrity": "sha512-CW3WN2rIIE/Of21mulhgnGOwoDyEFNygyIBOONSdyAuSATgMMUCpLeUlB+E8sAwA5xRV9hYPl+kyZ9citHCaKg=="
     },
@@ -280,6 +284,7 @@
         "npm:discord-api-types@0.38.53",
         "npm:discord.js@14.27",
         "npm:dotenv@^17.4.2",
+        "npm:slugify@^1.6.9",
         "npm:yaml@^2.9.0"
       ]
     },

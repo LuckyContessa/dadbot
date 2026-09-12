@@ -5,6 +5,8 @@ import { GatewayIntentBits, OAuth2Scopes } from 'discord.js';
 import { getConfig } from './config.ts';
 
 const config = getConfig();
+console.log('Starting up with config:');
+console.log(JSON.stringify(config, null, 2));
 if (config.devMode) {
   console.log('DEVELOPMENT MODE DETECTED');
 }
