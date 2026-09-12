@@ -1,7 +1,7 @@
 import { Command, container } from '@sapphire/framework';
-import { ActionRowBuilder, BaseMessageOptions, ButtonBuilder, ButtonStyle, Colors, MessageFlags } from 'discord.js';
+import { ActionRowBuilder, AttachmentBuilder, BaseMessageOptions, ButtonBuilder, ButtonStyle, Colors, MessageFlags } from 'discord.js';
 import { getConfig } from '../config.ts';
-import { createTicket, getTicket, Ticket } from '../database.ts';
+import { createTicket, getTicketByReport, Ticket } from '../database.ts';
 
 export class ReportCommand extends Command {
   public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -45,7 +45,7 @@ export class ReportCommand extends Command {
     if (reportChannel?.isSendable()) {
       const msg = await reportChannel.send({ content: 'Incoming report...' });
       createTicket(msg.id, interaction.user.id, topic);
-      const ticket = getTicket(msg.id);
+      const ticket = getTicketByReport(msg.id);
       await msg.edit(await renderReport(ticket));
     }
 
@@ -77,10 +77,12 @@ export async function renderReport(ticket: Ticket): Promise<BaseMessageOptions> 
     ),
   ];
   const components = ticket.status === 'pending-review' ? actionButtons : [];
+  const files = ticket.archive ? [new AttachmentBuilder(Buffer.from(ticket.archive, 'utf-8'), { name: `Ticket-${ticket.id}-Archive.txt` })] : undefined;
 
   return {
     content: '',
     embeds: [{ title, color, description: `Topic: ${ticket.topic}`, footer: { text: footer } }],
+    files,
     components,
   };
 }

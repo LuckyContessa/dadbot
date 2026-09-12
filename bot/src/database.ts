@@ -86,16 +86,20 @@ db.prepare(`CREATE TABLE IF NOT EXISTS tickets(
     ticketChannelId TEXT NULLABLE,
     archive TEXT NULLABLE
 );`).run();
-db.prepare(`CREATE INDEX IF NOT EXISTS tickets_id_index ON tickets (id)`);
 db.prepare(`CREATE INDEX IF NOT EXISTS tickets_reportmessageid_index ON tickets (reportMessageId)`);
+db.prepare(`CREATE INDEX IF NOT EXISTS tickets_ticketchannelid_index ON tickets (ticketChannelId)`);
 
 const getTicketStatement = db.prepare('SELECT * FROM tickets WHERE reportMessageId = ?');
-export function getTicket(reportMessageId: string): Ticket {
+export function getTicketByReport(reportMessageId: string): Ticket {
   return getTicketStatement.get(reportMessageId);
+}
+const getTicketByChannelIdStatement = db.prepare('SELECT * FROM tickets WHERE ticketChannelId = ?');
+export function getTicketByChannel(ticketChannelId: string): Ticket {
+  return getTicketByChannelIdStatement.get(ticketChannelId);
 }
 
 const updateTicketStatement = db.prepare(
-  'UPDATE tickets SET status = $status, topic = $topic, ticketChannelid = $ticketChannelId, archive = $archive WHERE id = $id',
+  'UPDATE tickets SET status = $status, topic = $topic, ticketChannelId = $ticketChannelId, archive = $archive WHERE id = $id',
 );
 export function updateTicket(ticket: Ticket) {
   updateTicketStatement.run(ticket);
