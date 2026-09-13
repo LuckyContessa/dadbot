@@ -1,5 +1,5 @@
 import { Command, container } from '@sapphire/framework';
-import { ActionRowBuilder, AttachmentBuilder, BaseMessageOptions, ButtonBuilder, ButtonStyle, Colors, MessageFlags } from 'discord.js';
+import { ActionRowBuilder, AttachmentBuilder, BaseMessageOptions, ButtonBuilder, ButtonStyle, Colors, EmbedBuilder, MessageFlags } from 'discord.js';
 import { getConfig } from '../config.ts';
 import { createTicket, getTicketByReport, Ticket } from '../database.ts';
 
@@ -61,13 +61,26 @@ const statusInfo: Record<string, [string, string, number]> = {
 };
 
 export async function renderReport(ticket: Ticket): Promise<BaseMessageOptions> {
-  const [title, action, color] = statusInfo[ticket.status] ?? ['Unknown Ticket Status', Colors.Grey];
-  const reporter = await container.client.users.fetch(ticket.reportingUserId);
+  const embed = new EmbedBuilder();
 
-  let footer = `Reported by ${reporter.displayName}`;
+  const [title, action, color] = statusInfo[ticket.status] ?? ['Unknown Ticket Status', Colors.Grey];
+  embed.setTitle(title)
+    .setDescription(`Topic: ${ticket.topic}`)
+    .setColor(color)
+    .setTimestamp(new Date());
+
+  const reporter = await container.client.users.fetch(ticket.reportingUserId);
+  embed.setAuthor({
+    name: reporter.displayName,
+    iconURL: reporter.avatarURL() ?? undefined,
+  });
+
   if (ticket.status !== 'pending-review' && ticket.confirmingUserId) {
     const confirmer = await container.client.users.fetch(ticket.confirmingUserId);
-    footer += ` · ${action} by ${confirmer.displayName}`;
+    embed.setFooter({
+      text: `${action} by ${confirmer.displayName}`,
+      iconURL: confirmer.avatarURL() ?? undefined,
+    });
   }
 
   const actionButtons = [
@@ -81,7 +94,7 @@ export async function renderReport(ticket: Ticket): Promise<BaseMessageOptions> 
 
   return {
     content: '',
-    embeds: [{ title, color, description: `Topic: ${ticket.topic}`, footer: { text: footer } }],
+    embeds: [embed],
     files,
     components,
   };
