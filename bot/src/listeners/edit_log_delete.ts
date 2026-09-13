@@ -29,10 +29,10 @@ export class MessageDeleteEditLogListener extends Listener {
 
     const embed = new EmbedBuilder()
       .setColor(0xff0000)
-      .setAuthor({ name: 'Message Deleted', url: `https://discord.com/channels/${msg.guildId}/${msg.channelId}` })
-      .setDescription(msg.content)
-      .setFooter({ text: author.displayName })
-      .setTimestamp(msg.createdTimestamp);
+      .setAuthor({ name: author.displayName, iconURL: author.avatarURL() || undefined })
+      .setDescription(msg.content + `\n-# [(go to channel)](https://discord.com/channels/${msg.guildId}/${msg.channelId})`)
+      .setFooter({ text: 'Message Deleted' })
+      .setTimestamp(new Date());
 
     if (editLogChannel?.isSendable()) {
       await editLogChannel.send({ embeds: [embed] });
