@@ -22,6 +22,8 @@ export class ReportHandler extends InteractionHandler {
   }
 
   public async run(interaction: ButtonInteraction) {
+    interaction.deferReply({ flags: [MessageFlags.Ephemeral] });
+
     const messageId = interaction.message.id;
     const ticket = getTicketByReport(messageId);
     if (!ticket) {
@@ -64,12 +66,12 @@ export class ReportHandler extends InteractionHandler {
           updateTicket(ticket);
           await interaction.message.edit(await renderReport(ticket));
         } else {
-          return interaction.reply({ content: 'Failed to create channel.', flags: [MessageFlags.Ephemeral] });
+          return interaction.editReply({ content: 'Failed to create channel.' });
         }
       } else {
-        return interaction.reply({ content: "You don't have a ticket section defined.", flags: [MessageFlags.Ephemeral] });
+        return interaction.editReply({ content: "You don't have a ticket section defined." });
       }
     }
-    interaction.deferUpdate();
+    interaction.editReply({ content: 'Successfully created a new ticket channel.' });
   }
 }
