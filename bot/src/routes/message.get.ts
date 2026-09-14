@@ -1,7 +1,7 @@
 import { HttpCodes, Route, RouteOptions } from '@sapphire/plugin-api';
 import { ensureAuth } from '../api_utils.ts';
 import { ApplyOptions } from '@sapphire/decorators';
-import { getMessage, saveMessage } from '../database.ts';
+import { getMessage, saveMessage } from '../db/messages.ts';
 import { Message } from '@dadbot/common';
 
 @ApplyOptions<RouteOptions>({ route: '/message/[guildId]/[channelId]/[messageId]', methods: ['GET'] })

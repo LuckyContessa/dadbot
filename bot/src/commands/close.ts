@@ -1,7 +1,7 @@
 import { Command } from '@sapphire/framework';
 import { MessageFlags, PermissionFlagsBits } from 'discord.js';
 import { getConfig } from '../config.ts';
-import { getTicketByChannel, updateTicket } from '../database.ts';
+import { getTicketByChannel, updateTicket } from '../db/tickets.ts';
 import { isGuildBasedChannel } from '@sapphire/discord.js-utilities';
 import { renderReport } from './report.ts';
 

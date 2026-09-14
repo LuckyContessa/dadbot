@@ -1,7 +1,7 @@
 import { Command, container } from '@sapphire/framework';
 import { ActionRowBuilder, AttachmentBuilder, BaseMessageOptions, ButtonBuilder, ButtonStyle, Colors, EmbedBuilder, MessageFlags } from 'discord.js';
 import { getConfig } from '../config.ts';
-import { createTicket, getTicketByReport, Ticket } from '../database.ts';
+import { createTicket, getTicketByReport, Ticket } from '../db/tickets.ts';
 
 export class ReportCommand extends Command {
   public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -46,7 +46,11 @@ export class ReportCommand extends Command {
       const msg = await reportChannel.send({ content: 'Incoming report...' });
       createTicket(msg.id, interaction.user.id, topic);
       const ticket = getTicketByReport(msg.id);
-      await msg.edit(await renderReport(ticket));
+      if (ticket) {
+        await msg.edit(await renderReport(ticket));
+      } else {
+        this.container.logger.error('Error creating ticket!');
+      }
     }
 
     await interaction.editReply({ content: "I've let the mods know. They'll follow up if they need more information." });

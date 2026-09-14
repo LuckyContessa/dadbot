@@ -1,7 +1,7 @@
 import { InteractionHandler, InteractionHandlerTypes } from '@sapphire/framework';
 import { ButtonInteraction, ChannelType, MessageFlags, PermissionFlagsBits } from 'discord.js';
 import slugify from 'slugify';
-import { getTicketByReport, updateTicket } from '../database.ts';
+import { getTicketByReport, updateTicket } from '../db/tickets.ts';
 import { renderReport } from '../commands/report.ts';
 import { getConfig } from '../config.ts';
 
@@ -24,6 +24,11 @@ export class ReportHandler extends InteractionHandler {
   public async run(interaction: ButtonInteraction) {
     const messageId = interaction.message.id;
     const ticket = getTicketByReport(messageId);
+    if (!ticket) {
+      this.container.logger.error(`Error loading ticket for messageId ${messageId}`);
+      return;
+    }
+
     ticket.confirmingUserId = interaction.user.id;
 
     if (interaction.customId == 'dismiss') {

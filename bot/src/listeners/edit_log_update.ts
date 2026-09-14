@@ -1,7 +1,7 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Listener } from '@sapphire/framework';
 import { EmbedBuilder, GatewayDispatchEvents, type GatewayMessageUpdateDispatch } from 'discord.js';
-import { getMessage, updateMessage } from '../database.ts';
+import { getMessage, updateMessage } from '../db/messages.ts';
 import { getServerConfig } from '../config.ts';
 
 @ApplyOptions<Listener.Options>(({ container }) => ({

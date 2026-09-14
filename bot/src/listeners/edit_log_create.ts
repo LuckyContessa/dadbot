@@ -1,7 +1,7 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Listener } from '@sapphire/framework';
 import { GatewayDispatchEvents, type GatewayMessageCreateDispatch } from 'discord.js';
-import { saveMessage } from '../database.ts';
+import { saveMessage } from '../db/messages.ts';
 
 @ApplyOptions<Listener.Options>(({ container }) => ({
   description: 'Logs newly created messages in case they are edited/deleted later',
