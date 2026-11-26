@@ -29,8 +29,13 @@ export function ReactionRoleSource({ source }: { source: ReactionRoleSource }) {
       <Blockquote cite={<a href={messageUrl}>(go to message)</a>}>{message?.content || '(loading...)'}</Blockquote>
       {Object.keys(source.roles).map((reaction) => (
         <Group key={reaction}>
-          <TextInput placeholder='😂 / lolsob' value={reaction} readOnly />
-          <Select placeholder='Pick a role' data={serverRoles?.map((r) => r.name)} value={source.roles[reaction]} readOnly />
+          <TextInput placeholder="😂 / lolsob" value={reaction} readOnly />
+          <Select
+            placeholder="Pick a role"
+            data={serverRoles?.map((r) => r.name)}
+            value={source.roles[reaction]}
+            readOnly
+          />
         </Group>
       ))}
     </>
@@ -41,21 +46,24 @@ export function ReactionRoles() {
   const serverConfig = useConfig((c) => c.servers.find((s) => s.guildId == c.activeServerId));
   const rawSources = serverConfig?.reactionRoles?.sources;
 
-  useEffect(() => {
-  }, [rawSources]);
+  useEffect(() => {}, [rawSources]);
 
   return (
     <Container>
       <Typography>
         <h1>Reaction Roles</h1>
         <p>
-          Reaction roles are a way for members to assign server roles to themselves by adding a reaction to a message. Messages typically go something like
-          "React with a 👍🏻 if you agree to the rules".
+          Reaction roles are a way for members to assign server roles to themselves by adding a reaction to a message.
+          Messages typically go something like "React with a 👍🏻 if you agree to the rules".
         </p>
         <hr />
         {!serverConfig && <Loader />}
         {rawSources && rawSources.map((source) => <ReactionRoleSource key={source.messageId} source={source} />)}
-        {serverConfig && !rawSources && <Alert color='yellow' title="There's nothing here!" icon={<Search />}>You don't have any reaction roles set up.</Alert>}
+        {serverConfig && !rawSources && (
+          <Alert color="yellow" title="There's nothing here!" icon={<Search />}>
+            You don't have any reaction roles set up.
+          </Alert>
+        )}
       </Typography>
     </Container>
   );

@@ -16,23 +16,14 @@ export function App() {
   const [opened, { toggle }] = useDisclosure();
 
   return (
-    <MantineProvider theme={gruvboxTheme} cssVariablesResolver={gruvboxCssVariablesResolver} defaultColorScheme='dark'>
+    <MantineProvider theme={gruvboxTheme} cssVariablesResolver={gruvboxCssVariablesResolver} defaultColorScheme="dark">
       <AppShell
-        padding='md'
+        padding="md"
         header={{ height: 56 }}
         navbar={{ width: 220, breakpoint: 'sm', collapsed: { mobile: !opened } }}
       >
         <AppShell.Header>
-          <TopBar
-            burger={
-              <Burger
-                opened={opened}
-                onClick={toggle}
-                hiddenFrom='sm'
-                size='sm'
-              />
-            }
-          />
+          <TopBar burger={<Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />} />
         </AppShell.Header>
         <AppShell.Navbar>
           <Sidebar />
@@ -45,13 +36,13 @@ export function App() {
         >
           <Routes>
             <Route index element={<Overview />} />
-            <Route path='overview' element={<Overview />} />
-            <Route path='logging' element={<Logging />} />
-            <Route path='games' element={<Games />} />
-            <Route path='reactionroles' element={<ReactionRoles />} />
-            <Route path='moderation' element={<Moderation />} />
-            <Route path='gifs' element={<GIFs />} />
-            <Route path='settings' element={<Settings />} />
+            <Route path="overview" element={<Overview />} />
+            <Route path="logging" element={<Logging />} />
+            <Route path="games" element={<Games />} />
+            <Route path="reactionroles" element={<ReactionRoles />} />
+            <Route path="moderation" element={<Moderation />} />
+            <Route path="gifs" element={<GIFs />} />
+            <Route path="settings" element={<Settings />} />
           </Routes>
         </AppShell.Main>
       </AppShell>

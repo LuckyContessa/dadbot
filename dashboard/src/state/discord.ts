@@ -5,7 +5,7 @@ interface Discord {
   messageCache: Record<string, Message>;
   rolesCache: Record<string, Role[]>;
   loadMessage: (guildId: string, channelId: string, messageId: string) => Promise<Message>;
-  loadRoles: (guildId: string) => Promise<string[]>;
+  loadRoles: (guildId: string) => Promise<Role[]>;
 }
 
 export const useDiscord: UseBoundStore<StoreApi<Discord>> = create((set, get) => ({
@@ -19,7 +19,7 @@ export const useDiscord: UseBoundStore<StoreApi<Discord>> = create((set, get) =>
 
     const message = await fetch(`/api/message/${guildId}/${channelId}/${messageId}`)
       .then((r) => r.json())
-      .then((r) => r.message);
+      .then((r) => (r as { message: Message }).message);
 
     set((old) => ({ ...old, messageCache: { ...old.messageCache, [messageId]: message } }));
     return message;
@@ -32,7 +32,7 @@ export const useDiscord: UseBoundStore<StoreApi<Discord>> = create((set, get) =>
 
     const roles = await fetch(`/api/roles/${guildId}`)
       .then((r) => r.json())
-      .then((r) => r.roles);
+      .then((r) => (r as { roles: Role[] }).roles);
 
     set((old) => ({ ...old, rolesCache: { ...old.rolesCache, [guildId]: roles } }));
     return roles;

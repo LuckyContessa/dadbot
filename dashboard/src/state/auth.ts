@@ -10,6 +10,11 @@ export interface Auth {
   logout: () => void;
 }
 
+interface LoginData {
+  user?: RESTGetAPICurrentUserResult;
+  guilds: RESTAPIPartialCurrentUserGuild[];
+}
+
 export const useAuth: UseBoundStore<StoreApi<Auth>> = create((set) => ({
   user: undefined,
   guilds: [],
@@ -17,7 +22,7 @@ export const useAuth: UseBoundStore<StoreApi<Auth>> = create((set) => ({
   load: async () => {
     const response = await fetch('/api/user');
 
-    const loginData = await response.json();
+    const loginData = (await response.json()) as LoginData;
     if (loginData.user && loginData.guilds) {
       console.log('Logged in. Data:');
       console.log(loginData);
@@ -33,7 +38,7 @@ export const useAuth: UseBoundStore<StoreApi<Auth>> = create((set) => ({
       headers: { 'Content-Type': 'application/json' },
     });
 
-    const loginData = await response.json();
+    const loginData = (await response.json()) as LoginData;
     if (loginData.user && loginData.guilds) {
       set({ user: loginData.user, guilds: loginData.guilds, error: null });
     } else {

@@ -15,7 +15,7 @@ export const useConfig: UseBoundStore<StoreApi<Config>> = create((set, get) => (
   activeServerId: undefined,
   load: async () => {
     const response = await fetch('/api/config');
-    const botConfig: BotConfig = await response.json();
+    const botConfig = (await response.json()) as BotConfig;
     const activeServer = botConfig.servers[0]?.guildId;
 
     set({ ...botConfig, activeServerId: activeServer });

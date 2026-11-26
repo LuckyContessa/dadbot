@@ -3,7 +3,7 @@ export interface Message {
     id: string,
     channelId: string,
     guildId: string,
-    author: {id: string},
+    author: { id: string },
     content: string,
     createdTimestamp: number,
 }
@@ -14,6 +14,6 @@ export interface Role {
 }
 
 export function stripRole(role: Role): Role {
-    const {name, hexColor} = role
-    return {name, hexColor}
+    const { name, hexColor } = role
+    return { name, hexColor }
 }

@@ -1,8 +1,8 @@
 import { Avatar, NavLink, Select } from '@mantine/core';
 import { BarChart3, Gamepad2, Globe, Logs, Scale, Settings, Sparkles, Users } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router';
-import { useAuth } from '../state/auth.ts';
-import { useConfig } from '../state/config.ts';
+import { useAuth } from '../state/auth';
+import { useConfig } from '../state/config';
 
 interface NavItem {
   id: string;
@@ -56,9 +56,8 @@ export function ServerSelector() {
   }
 
   const activeGuild = auth?.guilds.find((g) => g.id == config.activeServerId);
-  const icon = activeGuild?.icon
-    ? <Avatar size={25} radius='sm' src={`https://cdn.discordapp.com/icons/${activeGuild.id}/${activeGuild.icon}`} />
-    : <Globe size={14} />;
+  const activeGuildIconSrc = `https://cdn.discordapp.com/icons/${activeGuild?.id}/${activeGuild?.icon}`;
+  const icon = activeGuild?.icon ? <Avatar size={25} radius="sm" src={activeGuildIconSrc} /> : <Globe size={14} />;
 
   const managedGuilds = config.servers
     .map((c) => auth.guilds.find((g) => g.id == c.guildId))
@@ -74,12 +73,12 @@ export function ServerSelector() {
       onChange={(id) => {
         if (id) config.setActiveServerId(id);
       }}
-      placeholder='Select server'
-      size='sm'
+      placeholder="Select server"
+      size="sm"
       leftSection={icon}
       allowDeselect={false}
       comboboxProps={{ position: 'top' }}
-      mt='auto'
+      mt="auto"
     />
   );
 }

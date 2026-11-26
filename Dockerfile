@@ -16,14 +16,14 @@ COPY common ../common
 CMD ["deno", "task", "start"]
 
 # Dashboard
-FROM base as build
+FROM oven/bun:1 as build
 WORKDIR /app/dashboard
-COPY dashboard/package.json dashboard/deno.lock ./
-RUN deno ci --prod --skip-types
+COPY dashboard/package.json dashboard/bun.lock ./
+RUN bun install --frozen-lockfile --production
 
 COPY dashboard .
 COPY common ../common
-RUN deno task build
+RUN bun run build
 
 FROM caddy as dashboard
 COPY --from=build /app/dashboard/dist /srv

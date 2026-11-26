@@ -83,13 +83,90 @@ export const gruvbox = {
  * gruvbox's own bright/faded swap when the color scheme changes.
  * ------------------------------------------------------------------------- */
 
-const red: MantineColorsTuple = ['#fbcfaa', '#fbb18f', '#fb9072', '#fb6c53', '#fb4934', '#e43628', '#cc241d', '#b41212', '#9d0006', '#700b0f'];
-const orange: MantineColorsTuple = ['#fcdaa4', '#fcc685', '#fdaf62', '#fd983e', '#fe8019', '#ea6e14', '#d65d0e', '#c24c08', '#af3a03', '#7c310e'];
-const yellow: MantineColorsTuple = ['#fbe7a9', '#fbdd8d', '#fad36f', '#fac84f', '#fabd2f', '#e8ab28', '#d79921', '#c6881a', '#b57614', '#805819'];
-const green: MantineColorsTuple = ['#eee6a7', '#e2dc8a', '#d4d26a', '#c6c648', '#b8bb26', '#a8a920', '#98971a', '#888614', '#79740e', '#595715'];
-const aqua: MantineColorsTuple = ['#e5e7b8', '#d2deaa', '#bcd59c', '#a5ca8c', '#8ec07c', '#7bae73', '#689d6a', '#558c61', '#427b58', '#355b45'];
-const blue: MantineColorsTuple = ['#e3e2be', '#cdd4b5', '#b5c5ac', '#9cb5a2', '#83a598', '#649590', '#458588', '#267680', '#076678', '#0f4e5a'];
-const purple: MantineColorsTuple = ['#f3dcbe', '#ecc8b6', '#e4b3ad', '#db9ca4', '#d3869b', '#c27490', '#b16286', '#a0507c', '#8f3f71', '#673455'];
+const red: MantineColorsTuple = [
+  '#fbcfaa',
+  '#fbb18f',
+  '#fb9072',
+  '#fb6c53',
+  '#fb4934',
+  '#e43628',
+  '#cc241d',
+  '#b41212',
+  '#9d0006',
+  '#700b0f',
+];
+const orange: MantineColorsTuple = [
+  '#fcdaa4',
+  '#fcc685',
+  '#fdaf62',
+  '#fd983e',
+  '#fe8019',
+  '#ea6e14',
+  '#d65d0e',
+  '#c24c08',
+  '#af3a03',
+  '#7c310e',
+];
+const yellow: MantineColorsTuple = [
+  '#fbe7a9',
+  '#fbdd8d',
+  '#fad36f',
+  '#fac84f',
+  '#fabd2f',
+  '#e8ab28',
+  '#d79921',
+  '#c6881a',
+  '#b57614',
+  '#805819',
+];
+const green: MantineColorsTuple = [
+  '#eee6a7',
+  '#e2dc8a',
+  '#d4d26a',
+  '#c6c648',
+  '#b8bb26',
+  '#a8a920',
+  '#98971a',
+  '#888614',
+  '#79740e',
+  '#595715',
+];
+const aqua: MantineColorsTuple = [
+  '#e5e7b8',
+  '#d2deaa',
+  '#bcd59c',
+  '#a5ca8c',
+  '#8ec07c',
+  '#7bae73',
+  '#689d6a',
+  '#558c61',
+  '#427b58',
+  '#355b45',
+];
+const blue: MantineColorsTuple = [
+  '#e3e2be',
+  '#cdd4b5',
+  '#b5c5ac',
+  '#9cb5a2',
+  '#83a598',
+  '#649590',
+  '#458588',
+  '#267680',
+  '#076678',
+  '#0f4e5a',
+];
+const purple: MantineColorsTuple = [
+  '#f3dcbe',
+  '#ecc8b6',
+  '#e4b3ad',
+  '#db9ca4',
+  '#d3869b',
+  '#c27490',
+  '#b16286',
+  '#a0507c',
+  '#8f3f71',
+  '#673455',
+];
 
 /**
  * The neutral ramp. Mantine reads specific indices out of `dark`, so the

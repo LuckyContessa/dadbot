@@ -4,13 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "dev": "bun run dev.ts",
+    "build": "bun build ./index.html --minify --outdir=dist",
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@deno/vite-plugin": "^2.0.3",
     "@mantine/core": "^9.5.1",
     "@mantine/hooks": "^9.5.1",
     "discord.js": "^14.27.0",
@@ -23,19 +21,15 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.2.0",
     "@types/react": "^19.2.16",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",
     "eslint": "^10.4.1",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
-    "postcss": "^8.5.15",
-    "postcss-preset-mantine": "^1.18.0",
-    "postcss-simple-vars": "^7.0.1",
     "typescript": "~6.0.2",
-    "typescript-eslint": "^8.68.0",
-    "vite": "^8.0.16"
+    "typescript-eslint": "^8.68.0"
   }
 }

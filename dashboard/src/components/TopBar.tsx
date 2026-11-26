@@ -12,7 +12,7 @@ export function UserMenu() {
   const username = user.global_name || user.username;
 
   return (
-    <Menu position='bottom-end' width={200}>
+    <Menu position="bottom-end" width={200}>
       <Menu.Target>
         <UnstyledButton
           style={{
@@ -25,13 +25,13 @@ export function UserMenu() {
           }}
         >
           <Avatar
-            size='sm'
-            radius='xl'
-            color='gruvboxorange'
+            size="sm"
+            radius="xl"
+            color="gruvboxorange"
             src={`https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png`}
             name={username}
           />
-          <Text size='sm' c='gruvboxfg'>
+          <Text size="sm" c="gruvboxfg">
             {username}
           </Text>
           <ChevronDown size={14} />
@@ -57,11 +57,13 @@ export function TopBar({ burger }: { burger: React.ReactElement }) {
   useEffect(() => {
     if (code) {
       setSearchParams('');
-      authState.login(code)
+      authState
+        .login(code)
         .then(() => config.load())
         .then(() => setLoggingIn(false));
     } else {
-      authState.load()
+      authState
+        .load()
         .then(() => config.load())
         .then(() => setLoggingIn(false));
     }
@@ -87,30 +89,31 @@ export function TopBar({ burger }: { burger: React.ReactElement }) {
 
   return (
     <Flex
-      h='100%'
-      px='md'
-      align='center'
-      justify='space-between'
+      h="100%"
+      px="md"
+      align="center"
+      justify="space-between"
       style={{
         borderBottom: '1px solid var(--mantine-color-gruvboxbg2)',
         height: '100%',
       }}
     >
-      <Group gap='sm'>
+      <Group gap="sm">
         {burger}
-        <Avatar src='/DadTie.svg' alt='DadBot logo' />
-        <Text
-          fw={700}
-          size='xl'
-          style={{ fontFamily: 'monospace' }}
-        >
+        <Avatar src="/DadTie.svg" alt="DadBot logo" />
+        <Text fw={700} size="xl" style={{ fontFamily: 'monospace' }}>
           DadBot
         </Text>
       </Group>
 
       {user && <UserMenu />}
       {!user && (
-        <Button leftSection={<LogIn size={14} />} loading={loggingIn || !config.clientId} variant='outline' onClick={login}>
+        <Button
+          leftSection={<LogIn size={14} />}
+          loading={loggingIn || !config.clientId}
+          variant="outline"
+          onClick={login}
+        >
           Log in
         </Button>
       )}
