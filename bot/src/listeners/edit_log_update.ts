@@ -21,7 +21,7 @@ export class MessageUpdateEditLogListener extends Listener {
       return;
     }
 
-    const oldMsg = getMessage(data.id);
+    const oldMsg = await getMessage(data.id);
     if (!oldMsg) {
       this.container.logger.info(`A message was updated, but we don't have the original: ${data}`);
       return;
@@ -44,7 +44,7 @@ export class MessageUpdateEditLogListener extends Listener {
       await logChannel.send({ embeds: [embed] });
     }
 
-    updateMessage({
+    await updateMessage({
       ...oldMsg,
       content: data.content,
     });

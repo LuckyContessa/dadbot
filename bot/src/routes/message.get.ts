@@ -24,7 +24,7 @@ export class GetMessageRoute extends Route {
       return response.error(HttpCodes.Unauthorized, 'You are not a member of this guild');
     }
 
-    const message = getMessage(messageId);
+    const message = await getMessage(messageId);
     if (message) {
       return response.json({ message: message });
     }
@@ -34,8 +34,8 @@ export class GetMessageRoute extends Route {
       return response.error(HttpCodes.BadRequest, 'This channel has no messages');
     }
     const discord_message = (await channel.messages.fetch(messageId)) as Message;
-    saveMessage(discord_message);
+    await saveMessage(discord_message);
 
-    return response.json({ message: getMessage(messageId) });
+    return response.json({ message: await getMessage(messageId) });
   }
 }

@@ -36,7 +36,7 @@ export class CloseCommand extends Command {
     }
 
     const channelId = interaction.channelId;
-    const ticket = getTicketByChannel(channelId);
+    const ticket = await getTicketByChannel(channelId);
     if (!ticket || !isGuildBasedChannel(interaction.channel)) {
       return interaction.reply({
         content: 'You must run this command from within the ticket channel.',
@@ -59,7 +59,7 @@ export class CloseCommand extends Command {
       ticket.archive = archive;
       ticket.status = 'closed';
       ticket.confirmingUserId = interaction.user.id;
-      updateTicket(ticket);
+      await updateTicket(ticket);
 
       await reportMessage.edit(await renderReport(ticket));
       await interaction.channel.delete();

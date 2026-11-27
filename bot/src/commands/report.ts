@@ -61,8 +61,8 @@ export class ReportCommand extends Command {
     const reportChannel = await this.container.client.channels.fetch(reportConfig.reportChannelId);
     if (reportChannel?.isSendable()) {
       const msg = await reportChannel.send({ content: 'Incoming report...' });
-      createTicket(msg.id, interaction.user.id, topic);
-      const ticket = getTicketByReport(msg.id);
+      await createTicket(msg.id, interaction.user.id, topic);
+      const ticket = await getTicketByReport(msg.id);
       if (ticket) {
         await msg.edit(await renderReport(ticket));
       } else {

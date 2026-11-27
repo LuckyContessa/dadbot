@@ -25,7 +25,7 @@ export class ReportHandler extends InteractionHandler {
     interaction.deferReply({ flags: [MessageFlags.Ephemeral] });
 
     const messageId = interaction.message.id;
-    const ticket = getTicketByReport(messageId);
+    const ticket = await getTicketByReport(messageId);
     if (!ticket) {
       this.container.logger.error(`Error loading ticket for messageId ${messageId}`);
       return;
@@ -35,7 +35,7 @@ export class ReportHandler extends InteractionHandler {
 
     if (interaction.customId == 'dismiss') {
       ticket.status = 'dismissed';
-      updateTicket(ticket);
+      await updateTicket(ticket);
       await interaction.message.edit(await renderReport(ticket));
     } else if (interaction.customId == 'create-channel') {
       const config = getConfig().servers.find((s) => s.guildId == interaction.guildId);
@@ -63,7 +63,7 @@ export class ReportHandler extends InteractionHandler {
         if (channel) {
           ticket.status = 'open';
           ticket.ticketChannelId = channel?.id;
-          updateTicket(ticket);
+          await updateTicket(ticket);
           await interaction.message.edit(await renderReport(ticket));
         } else {
           return interaction.editReply({ content: 'Failed to create channel.' });

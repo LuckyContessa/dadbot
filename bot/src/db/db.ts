@@ -1,3 +1,7 @@
-import createDatabase, { type Database } from 'better-sqlite3';
+import { drizzle } from 'drizzle-orm/libsql';
 
-export const db: Database = createDatabase('../data/data.db');
+export const db = drizzle({
+  connection: {
+    url: 'file:../data/data.db',
+  },
+});

@@ -9,7 +9,7 @@ import { saveMessage } from '../db/messages.ts';
   event: GatewayDispatchEvents.MessageCreate,
 }))
 export class MessageCreateEditLogListener extends Listener {
-  public run(data: GatewayMessageCreateDispatch['d']) {
+  public async run(data: GatewayMessageCreateDispatch['d']) {
     this.container.logger.debug(`CREATE: ${JSON.stringify(data)}`);
 
     if (data.author.bot) {
@@ -17,7 +17,7 @@ export class MessageCreateEditLogListener extends Listener {
     }
 
     if (data.guild_id) {
-      saveMessage({
+      await saveMessage({
         id: data.id,
         channelId: data.channel_id,
         guildId: data.guild_id,

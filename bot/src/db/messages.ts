@@ -1,70 +1,67 @@
 import type { Message } from '@dadbot/common';
 
 import { db } from './db.ts';
-
-db.prepare(
-  `CREATE TABLE IF NOT EXISTS messages(
-    id INTEGER PRIMARY KEY ASC, 
-    discord_id TEXT, 
-    channel_id TEXT, 
-    server_id TEXT, 
-    author TEXT, 
-    content TEXT, 
-    timestamp NUMERIC
-);`,
-).run();
-db.prepare(`CREATE INDEX IF NOT EXISTS messages_id_index ON messages (id)`);
+import { messagesTable } from './schema.ts';
+import { eq } from 'drizzle-orm';
 
 export interface DbMessage {
   id?: number;
-  discord_id: string;
-  channel_id: string;
-  server_id: string;
+  discordId: string;
+  channelId: string;
+  serverId: string;
   author: string;
   content: string;
-  timestamp: number;
+  createdTimestamp: number;
 }
 
 function fromDbMessage(msg?: DbMessage): Message | undefined {
   if (!msg) return undefined;
   return {
-    id: msg.discord_id,
-    channelId: msg.channel_id,
-    guildId: msg.server_id,
+    id: msg.discordId,
+    channelId: msg.channelId,
+    guildId: msg.serverId,
     author: { id: msg.author },
     content: msg.content,
-    createdTimestamp: msg.timestamp,
+    createdTimestamp: msg.createdTimestamp,
   };
 }
 function toDbMessage(msg?: Message): DbMessage | undefined {
   if (!msg) return undefined;
   return {
-    discord_id: msg.id,
-    channel_id: msg.channelId,
-    server_id: msg.guildId,
+    discordId: msg.id,
+    channelId: msg.channelId,
+    serverId: msg.guildId,
     author: msg.author.id,
     content: msg.content,
-    timestamp: msg.createdTimestamp,
+    createdTimestamp: msg.createdTimestamp,
   };
 }
 
 // TODO: Sweep older messages
-
-const getMessageStatement = db.prepare('SELECT * FROM messages WHERE discord_id = ?');
-export function getMessage(discordId: string): Message | undefined {
-  return fromDbMessage(getMessageStatement.get(discordId) as DbMessage | undefined);
+export async function getMessage(discordId: string): Promise<Message | undefined> {
+  const dbMessages = await db.select().from(messagesTable).where(eq(messagesTable.discordId, discordId));
+  return fromDbMessage(dbMessages[0]);
 }
 
-const updateMessageStatement = db.prepare(
-  'UPDATE messages SET content = $content, timestamp = $timestamp WHERE discord_id = $discord_id',
-);
-export function updateMessage(msg: Message) {
-  updateMessageStatement.run(toDbMessage(msg));
+export async function updateMessage(msg: Message) {
+  const dbMessage = toDbMessage(msg)!;
+  await db
+    .update(messagesTable)
+    .set({
+      content: dbMessage.content,
+      createdTimestamp: dbMessage.createdTimestamp,
+    })
+    .where(eq(messagesTable.discordId, dbMessage.discordId));
 }
 
-const insertMessageStatement = db.prepare(
-  'INSERT INTO messages (discord_id, channel_id, server_id, author, content, timestamp) VALUES ($discord_id, $channel_id, $server_id, $author, $content, $timestamp)',
-);
-export function saveMessage(msg: Message) {
-  insertMessageStatement.run(toDbMessage(msg));
+export async function saveMessage(msg: Message) {
+  const dbMessage = toDbMessage(msg)!;
+  await db.insert(messagesTable).values({
+    discordId: dbMessage.discordId,
+    channelId: dbMessage.channelId,
+    serverId: dbMessage.serverId,
+    author: dbMessage.author,
+    content: dbMessage.content,
+    createdTimestamp: dbMessage.createdTimestamp,
+  });
 }
