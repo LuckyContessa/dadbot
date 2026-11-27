@@ -17,13 +17,13 @@ export class MessageUpdateEditLogListener extends Listener {
 
     const editLogChannelId = getServerConfig(data.guild_id)?.editLog?.editLogChannelId;
     if (!editLogChannelId) {
-      this.container.logger.info(`A message was edited, but edit logs are not enabled: ${data}`);
+      this.container.logger.info(`A message was edited, but edit logs are not enabled: ${JSON.stringify(data)}`);
       return;
     }
 
     const oldMsg = await getMessage(data.id);
     if (!oldMsg) {
-      this.container.logger.info(`A message was updated, but we don't have the original: ${data}`);
+      this.container.logger.info(`A message was updated, but we don't have the original: ${JSON.stringify(data)}`);
       return;
     }
 

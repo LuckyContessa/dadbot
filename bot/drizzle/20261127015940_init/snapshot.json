@@ -2,9 +2,7 @@
   "version": "7",
   "dialect": "sqlite",
   "id": "24155761-0de6-4760-9685-c5f4faedfa20",
-  "prevIds": [
-    "c648f490-0d0e-4a63-8977-37ff5cdb0171"
-  ],
+  "prevIds": ["c648f490-0d0e-4a63-8977-37ff5cdb0171"],
   "ddl": [
     {
       "name": "messages",
@@ -209,18 +207,14 @@
     {
       "table": "messages",
       "name": "messages_pk",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     },
     {
       "table": "tickets",
       "name": "tickets_pk",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     }

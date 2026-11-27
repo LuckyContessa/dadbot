@@ -13,14 +13,14 @@ export class MessageDeleteEditLogListener extends Listener {
     this.container.logger.debug(`EDIT: ${JSON.stringify(data)}`);
     const msg = await getMessage(data.id);
     if (!msg) {
-      this.container.logger.info(`A message was deleted, but we don't have the original: ${data}`);
+      this.container.logger.info(`A message was deleted, but we don't have the original: ${JSON.stringify(data)}`);
       return;
     }
 
     const editLogChannelId = getServerConfig(msg.guildId)?.editLog?.editLogChannelId;
     if (!editLogChannelId) {
       // Edit logs not enabled for this message
-      this.container.logger.info(`A message was deleted, but delete logs are not enabled: ${data}`);
+      this.container.logger.info(`A message was deleted, but delete logs are not enabled: ${JSON.stringify(data)}`);
       return;
     }
 
