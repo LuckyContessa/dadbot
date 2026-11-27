@@ -1,8 +1,9 @@
-import { Message } from '@dadbot/common';
+import type { Message } from '@dadbot/common';
 
 import { db } from './db.ts';
 
-db.prepare(`CREATE TABLE IF NOT EXISTS messages(
+db.prepare(
+  `CREATE TABLE IF NOT EXISTS messages(
     id INTEGER PRIMARY KEY ASC, 
     discord_id TEXT, 
     channel_id TEXT, 
@@ -10,7 +11,8 @@ db.prepare(`CREATE TABLE IF NOT EXISTS messages(
     author TEXT, 
     content TEXT, 
     timestamp NUMERIC
-);`).run();
+);`,
+).run();
 db.prepare(`CREATE INDEX IF NOT EXISTS messages_id_index ON messages (id)`);
 
 export interface DbMessage {
@@ -53,7 +55,9 @@ export function getMessage(discordId: string): Message | undefined {
   return fromDbMessage(getMessageStatement.get(discordId) as DbMessage | undefined);
 }
 
-const updateMessageStatement = db.prepare('UPDATE messages SET content = $content, timestamp = $timestamp WHERE discord_id = $discord_id');
+const updateMessageStatement = db.prepare(
+  'UPDATE messages SET content = $content, timestamp = $timestamp WHERE discord_id = $discord_id',
+);
 export function updateMessage(msg: Message) {
   updateMessageStatement.run(toDbMessage(msg));
 }

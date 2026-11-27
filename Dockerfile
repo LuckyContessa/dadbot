@@ -1,19 +1,18 @@
-FROM denoland/deno:latest as base
+FROM oven/bun:1 as base
 RUN apt-get update \
     && apt-get install -y make sqlite3 python3
 
 WORKDIR /app
-COPY common/deno.jsonc common/
 
 # Bot
 FROM base as bot
 WORKDIR /app/bot
-COPY bot/deno.jsonc bot/deno.lock bot/package.json ./
-RUN deno ci --prod --skip-types
+COPY bot/bun.lock bot/package.json ./
+RUN bun install --frozen-lockfile --production
 
 COPY bot .
 COPY common ../common
-CMD ["deno", "task", "start"]
+CMD ["bun", "start"]
 
 # Dashboard
 FROM oven/bun:1 as build

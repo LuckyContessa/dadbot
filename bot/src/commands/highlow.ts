@@ -1,5 +1,12 @@
 import { Command } from '@sapphire/framework';
-import { ActionRowBuilder, BaseMessageOptions, ButtonBuilder, ButtonStyle, MessageFlags, userMention } from 'discord.js';
+import {
+  ActionRowBuilder,
+  type BaseMessageOptions,
+  ButtonBuilder,
+  ButtonStyle,
+  MessageFlags,
+  userMention,
+} from 'discord.js';
 import { getConfig } from '../config.ts';
 
 interface GameState {
@@ -33,10 +40,12 @@ export class HighLowCommand extends Command {
   public override registerApplicationCommands(registry: Command.Registry) {
     const guildIds = getConfig().servers.map((s) => s.guildId);
 
-    registry.registerChatInputCommand((builder) => {
-      builder.setName(this.name)
-        .setDescription(this.description);
-    }, { 'idHints': [], guildIds });
+    registry.registerChatInputCommand(
+      (builder) => {
+        builder.setName(this.name).setDescription(this.description);
+      },
+      { idHints: [], guildIds },
+    );
   }
 
   public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
@@ -50,7 +59,7 @@ export class HighLowCommand extends Command {
     while (shouldContinue) {
       try {
         // TODO: This should really be persisted in the db and handled via a separate interaction hook
-        const choice = await gameMsg.resource?.message?.awaitMessageComponent({ time: 60_000 })!;
+        const choice = await gameMsg.resource!.message!.awaitMessageComponent({ time: 60_000 })!;
         if (choice.user.id != gameState.player) {
           await choice.reply({ content: "Hey, this isn't your game!", flags: [MessageFlags.Ephemeral] });
           continue;
@@ -60,8 +69,9 @@ export class HighLowCommand extends Command {
         gameState.previous = gameState.target;
         gameState.target = randomNumber();
 
-        const correct = gameState.target > gameState.previous && gameState.guess == 'higher' ||
-          gameState.target < gameState.previous && gameState.guess == 'lower';
+        const correct =
+          (gameState.target > gameState.previous && gameState.guess == 'higher') ||
+          (gameState.target < gameState.previous && gameState.guess == 'lower');
         const lucky = gameState.target == gameState.previous;
 
         if (lucky) {
@@ -78,7 +88,6 @@ export class HighLowCommand extends Command {
         gameMsg = await choice?.update({ ...renderGame(gameState), withResponse: true });
       } catch {
         gameState.phase = 'timeout';
-        shouldContinue = false;
         return interaction.editReply(renderGame(gameState));
       }
     }
@@ -86,19 +95,22 @@ export class HighLowCommand extends Command {
 }
 
 function numToEmoji(x: number): string {
-  return `${x}`.split('').map((c) => {
-    if (c == '0') return '0️⃣';
-    if (c == '1') return '1️⃣';
-    if (c == '2') return '2️⃣';
-    if (c == '3') return '3️⃣';
-    if (c == '4') return '4️⃣';
-    if (c == '5') return '5️⃣';
-    if (c == '6') return '6️⃣';
-    if (c == '7') return '7️⃣';
-    if (c == '8') return '8️⃣';
-    if (c == '9') return '9️⃣';
-    return '❓';
-  }).join('');
+  return `${x}`
+    .split('')
+    .map((c) => {
+      if (c == '0') return '0️⃣';
+      if (c == '1') return '1️⃣';
+      if (c == '2') return '2️⃣';
+      if (c == '3') return '3️⃣';
+      if (c == '4') return '4️⃣';
+      if (c == '5') return '5️⃣';
+      if (c == '6') return '6️⃣';
+      if (c == '7') return '7️⃣';
+      if (c == '8') return '8️⃣';
+      if (c == '9') return '9️⃣';
+      return '❓';
+    })
+    .join('');
 }
 
 function renderGame(gameState: GameState): BaseMessageOptions {
@@ -126,17 +138,17 @@ function renderGame(gameState: GameState): BaseMessageOptions {
       {
         title: 'Higher or Lower',
         description,
-        color: 0x0000FF,
+        color: 0x0000ff,
         fields: [
           {
-            'name': 'Player',
-            'value': userMention(gameState.player),
-            'inline': true,
+            name: 'Player',
+            value: userMention(gameState.player),
+            inline: true,
           },
           {
-            'name': 'Score',
-            'value': `${gameState.score}`,
-            'inline': true,
+            name: 'Score',
+            value: `${gameState.score}`,
+            inline: true,
           },
         ],
       },

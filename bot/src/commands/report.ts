@@ -1,7 +1,16 @@
 import { Command, container } from '@sapphire/framework';
-import { ActionRowBuilder, AttachmentBuilder, BaseMessageOptions, ButtonBuilder, ButtonStyle, Colors, EmbedBuilder, MessageFlags } from 'discord.js';
+import {
+  ActionRowBuilder,
+  AttachmentBuilder,
+  type BaseMessageOptions,
+  ButtonBuilder,
+  ButtonStyle,
+  Colors,
+  EmbedBuilder,
+  MessageFlags,
+} from 'discord.js';
 import { getConfig } from '../config.ts';
-import { createTicket, getTicketByReport, Ticket } from '../db/tickets.ts';
+import { createTicket, getTicketByReport, type Ticket } from '../db/tickets.ts';
 
 export class ReportCommand extends Command {
   public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -16,17 +25,22 @@ export class ReportCommand extends Command {
   public override registerApplicationCommands(registry: Command.Registry) {
     const guildIds = getConfig().servers.map((s) => s.guildId);
 
-    registry.registerChatInputCommand((builder) => {
-      builder.setName(this.name)
-        .setDescription(this.description)
-        .addStringOption((o) =>
-          o.setName('topic')
-            .setDescription('How can the mods help?')
-            .setMinLength(4)
-            .setMaxLength(30)
-            .setRequired(true)
-        );
-    }, { 'idHints': [], guildIds });
+    registry.registerChatInputCommand(
+      (builder) => {
+        builder
+          .setName(this.name)
+          .setDescription(this.description)
+          .addStringOption((o) =>
+            o
+              .setName('topic')
+              .setDescription('How can the mods help?')
+              .setMinLength(4)
+              .setMaxLength(30)
+              .setRequired(true),
+          );
+      },
+      { idHints: [], guildIds },
+    );
   }
 
   public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
@@ -37,7 +51,10 @@ export class ReportCommand extends Command {
 
     const topic = interaction.options.getString('topic');
     if (!topic) {
-      return interaction.reply({ content: "Try again, but tell us what you're reporting.", flags: [MessageFlags.Ephemeral] });
+      return interaction.reply({
+        content: "Try again, but tell us what you're reporting.",
+        flags: [MessageFlags.Ephemeral],
+      });
     }
 
     await interaction.deferReply({ flags: [MessageFlags.Ephemeral] });
@@ -53,7 +70,9 @@ export class ReportCommand extends Command {
       }
     }
 
-    await interaction.editReply({ content: "I've let the mods know. They'll follow up if they need more information." });
+    await interaction.editReply({
+      content: "I've let the mods know. They'll follow up if they need more information.",
+    });
   }
 }
 
@@ -68,9 +87,10 @@ export async function renderReport(ticket: Ticket): Promise<BaseMessageOptions> 
   const embed = new EmbedBuilder();
 
   const [title, action, color] = statusInfo[ticket.status] ?? ['Unknown Ticket Status', Colors.Grey];
-  embed.setTitle(title)
+  embed
+    .setTitle(title)
     .setDescription(`Topic: ${ticket.topic}`)
-    .setColor(color)
+    .setColor(color || null)
     .setTimestamp(new Date());
 
   const reporter = await container.client.users.fetch(ticket.reportingUserId);
@@ -90,11 +110,17 @@ export async function renderReport(ticket: Ticket): Promise<BaseMessageOptions> 
   const actionButtons = [
     new ActionRowBuilder<ButtonBuilder>().addComponents(
       new ButtonBuilder().setCustomId('dismiss').setLabel('Dismiss').setEmoji('❌').setStyle(ButtonStyle.Secondary),
-      new ButtonBuilder().setCustomId('create-channel').setLabel('Create Channel').setEmoji('📝').setStyle(ButtonStyle.Primary),
+      new ButtonBuilder()
+        .setCustomId('create-channel')
+        .setLabel('Create Channel')
+        .setEmoji('📝')
+        .setStyle(ButtonStyle.Primary),
     ),
   ];
   const components = ticket.status === 'pending-review' ? actionButtons : [];
-  const files = ticket.archive ? [new AttachmentBuilder(Buffer.from(ticket.archive, 'utf-8'), { name: `Ticket-${ticket.id}-Archive.txt` })] : undefined;
+  const files = ticket.archive
+    ? [new AttachmentBuilder(Buffer.from(ticket.archive, 'utf-8'), { name: `Ticket-${ticket.id}-Archive.txt` })]
+    : undefined;
 
   return {
     content: '',

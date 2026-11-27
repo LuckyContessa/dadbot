@@ -16,10 +16,12 @@ export class PingCommand extends Command {
   public override registerApplicationCommands(registry: Command.Registry) {
     const guildIds = getConfig().servers.map((s) => s.guildId);
 
-    registry.registerChatInputCommand((builder) => {
-      builder.setName(this.name)
-        .setDescription(this.description);
-    }, { 'idHints': [], guildIds });
+    registry.registerChatInputCommand(
+      (builder) => {
+        builder.setName(this.name).setDescription(this.description);
+      },
+      { idHints: [], guildIds },
+    );
   }
 
   public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {

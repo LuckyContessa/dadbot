@@ -17,9 +17,7 @@ export class MessageReactionReactionRoleListener extends Listener {
       return;
     }
 
-    const reactionRoleSources = getServerConfig(data.guild_id)
-      ?.reactionRoles
-      ?.sources;
+    const reactionRoleSources = getServerConfig(data.guild_id)?.reactionRoles?.sources;
     const reactionRoleSource = reactionRoleSources?.find((s) => s.messageId == data.message_id);
     if (!reactionRoleSource) {
       logger.debug('This reaction was not to a message that grants a role.');

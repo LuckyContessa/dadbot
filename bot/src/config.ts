@@ -10,9 +10,7 @@ export function getConfig() {
 }
 
 export function getServerConfig(serverId?: string): ServerConfig | undefined {
-  return getConfig()
-    .servers
-    .find((s) => s.guildId == serverId);
+  return getConfig().servers.find((s) => s.guildId == serverId);
 }
 
 export function saveConfig(config: Config) {

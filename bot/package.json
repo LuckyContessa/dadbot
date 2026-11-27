@@ -5,20 +5,28 @@
   "type": "module",
   "main": "src/index.ts",
   "scripts": {
-    "start": "deno run -P src/index.ts",
-    "dev": "DENO_TRACE_PERMISSIONS=1 deno watch -P src/index.ts"
+    "start": "bun src/index.ts",
+    "dev": "bun --watch --check src/index.ts",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@sapphire/decorators": "^6.2.0",
     "@sapphire/discord.js-utilities": "^7.3.3",
     "@sapphire/framework": "^5.5.1",
     "@sapphire/plugin-api": "^8.3.1",
-    "@types/better-sqlite3": "^9.6.0",
     "better-sqlite3": "^13.0.3",
     "discord-api-types": "0.38.53",
     "discord.js": "~14.27.0",
     "dotenv": "^17.4.2",
     "slugify": "^1.6.9",
     "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/bun": "^1.4.5",
+    "eslint": "^10.4.1",
+    "globals": "^17.6.0",
+    "typescript-eslint": "^8.68.0"
   }
 }

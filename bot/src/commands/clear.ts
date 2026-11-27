@@ -15,16 +15,18 @@ export class ClearCommand extends Command {
   public override registerApplicationCommands(registry: Command.Registry) {
     const guildIds = getConfig().servers.map((s) => s.guildId);
 
-    registry.registerChatInputCommand((builder) => {
-      builder.setName(this.name)
-        .setDescription(this.description)
-        .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
-        .addNumberOption((o) =>
-          o.setName('amount')
-            .setDescription('Number of messages the bot should purge')
-            .setRequired(true)
-        );
-    }, { 'idHints': [], guildIds });
+    registry.registerChatInputCommand(
+      (builder) => {
+        builder
+          .setName(this.name)
+          .setDescription(this.description)
+          .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
+          .addNumberOption((o) =>
+            o.setName('amount').setDescription('Number of messages the bot should purge').setRequired(true),
+          );
+      },
+      { idHints: [], guildIds },
+    );
   }
 
   public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
@@ -41,7 +43,10 @@ export class ClearCommand extends Command {
         // If only one message is cleared, the regular delete log catches
         // it with MessageDelete, otherwise it's a MessageDeleteBulk event.
         const editLogChannel = await this.container.client.channels.fetch(config.editLog.editLogChannelId);
-        const summary = msgs.reverse().map((m) => `${m?.author?.displayName}: ${m?.content}`).join('\n');
+        const summary = msgs
+          .reverse()
+          .map((m) => `${m?.author?.displayName}: ${m?.content}`)
+          .join('\n');
         const embed = new EmbedBuilder()
           .setColor(0xff0000)
           .setAuthor({ name: 'Messages Cleared', url: channel.url })
@@ -54,7 +59,10 @@ export class ClearCommand extends Command {
         }
       }
     } else {
-      interaction.reply({ content: "You don't have permission to delete these messages!", flags: MessageFlags.Ephemeral });
+      interaction.reply({
+        content: "You don't have permission to delete these messages!",
+        flags: MessageFlags.Ephemeral,
+      });
     }
   }
 }

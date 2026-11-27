@@ -33,7 +33,10 @@ export class MessageUpdateEditLogListener extends Listener {
     const embed = new EmbedBuilder()
       .setColor(0xffaa00)
       .setAuthor({ name: author.displayName, iconURL: author.avatarURL() || undefined })
-      .setDescription(oldMsg.content + `\n-# [(go to message)](https://discord.com/channels/${oldMsg.guildId}/${oldMsg.channelId}/${oldMsg.id})`)
+      .setDescription(
+        oldMsg.content +
+          `\n-# [(go to message)](https://discord.com/channels/${oldMsg.guildId}/${oldMsg.channelId}/${oldMsg.id})`,
+      )
       .setFooter({ text: 'Message Edited' })
       .setTimestamp(new Date());
 

@@ -11,7 +11,8 @@ export interface Ticket {
   ticketChannelId?: string;
   archive?: string;
 }
-db.prepare(`CREATE TABLE IF NOT EXISTS tickets(
+db.prepare(
+  `CREATE TABLE IF NOT EXISTS tickets(
     id INTEGER PRIMARY KEY ASC, 
     reportMessageId TEXT, 
     reportingUserId TEXT,
@@ -20,7 +21,8 @@ db.prepare(`CREATE TABLE IF NOT EXISTS tickets(
     confirmingUserId TEXT NULLABLE,
     ticketChannelId TEXT NULLABLE,
     archive TEXT NULLABLE
-);`).run();
+);`,
+).run();
 db.prepare(`CREATE INDEX IF NOT EXISTS tickets_reportmessageid_index ON tickets (reportMessageId)`);
 db.prepare(`CREATE INDEX IF NOT EXISTS tickets_ticketchannelid_index ON tickets (ticketChannelId)`);
 

@@ -18,11 +18,15 @@ export class CloseCommand extends Command {
   public override registerApplicationCommands(registry: Command.Registry) {
     const guildIds = getConfig().servers.map((s) => s.guildId);
 
-    registry.registerChatInputCommand((builder) => {
-      builder.setName(this.name)
-        .setDescription(this.description)
-        .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels | PermissionFlagsBits.ManageMessages);
-    }, { 'idHints': [], guildIds });
+    registry.registerChatInputCommand(
+      (builder) => {
+        builder
+          .setName(this.name)
+          .setDescription(this.description)
+          .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels | PermissionFlagsBits.ManageMessages);
+      },
+      { idHints: [], guildIds },
+    );
   }
 
   public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
@@ -34,7 +38,10 @@ export class CloseCommand extends Command {
     const channelId = interaction.channelId;
     const ticket = getTicketByChannel(channelId);
     if (!ticket || !isGuildBasedChannel(interaction.channel)) {
-      return interaction.reply({ content: 'You must run this command from within the ticket channel.', flags: [MessageFlags.Ephemeral] });
+      return interaction.reply({
+        content: 'You must run this command from within the ticket channel.',
+        flags: [MessageFlags.Ephemeral],
+      });
     }
 
     await interaction.reply({ content: 'Hang tight, archiving ticket...', flags: [MessageFlags.Ephemeral] });
@@ -43,7 +50,12 @@ export class CloseCommand extends Command {
       const reportMessage = await reportChannel.messages.fetch(ticket.reportMessageId);
       const ticketMsgs = await interaction.channel?.messages.fetch();
       let archive = `Ticket ${ticket.id} Transcript | Channel: ${interaction.channel.name}`;
-      ticketMsgs?.reverse().forEach((m) => archive += `\n[${new Date(m.createdTimestamp).toLocaleString()}][${m.author.displayName}] ${m.content}`);
+      ticketMsgs
+        ?.reverse()
+        .forEach(
+          (m) =>
+            (archive += `\n[${new Date(m.createdTimestamp).toLocaleString()}][${m.author.displayName}] ${m.content}`),
+        );
       ticket.archive = archive;
       ticket.status = 'closed';
       ticket.confirmingUserId = interaction.user.id;

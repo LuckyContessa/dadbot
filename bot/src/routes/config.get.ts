@@ -32,7 +32,9 @@ export class GetConfigRoute extends Route {
           allowedServers.push(serverConfig);
         }
       } catch (err) {
-        this.container.logger.error(`Unable to validate user against server config, guildId = '${serverConfig.guildId}'\n${JSON.stringify(err)}`);
+        this.container.logger.error(
+          `Unable to validate user against server config, guildId = '${serverConfig.guildId}'\n${JSON.stringify(err)}`,
+        );
       }
     }
 
